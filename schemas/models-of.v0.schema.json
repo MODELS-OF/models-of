@@ -57,12 +57,20 @@
           "topic": { "type": "string" },
           "topic_type": {
             "type": "string",
-            "enum": ["self", "github_org", "github_account", "other"]
+            "enum": ["self", "github_org", "github_account", "group", "reserved", "other"]
           },
           "notes": { "type": "string" }
         }
       },
-      "description": "One entry per piece in opinionated_set, including the centroid piece."
+      "description": "One entry per piece in opinionated_set, including the centroid piece. Use topic_type 'group' when a single piece stands in for a cluster of real topics too numerous to each get their own piece (define the cluster's real members in top-level 'groups'). Use 'reserved' for a piece deliberately left open for a future individual topic rather than folded into a group -- state why in notes."
+    },
+    "groups": {
+      "type": "object",
+      "description": "Definitions for any 'group' topic_type used in assignments: group name -> its real members. Exists because a flat 1-piece-per-topic model runs out of room once an identity belongs to more real topics than there are non-centroid pieces (14) -- grouping is the release valve, not a workaround to hide behind.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
     },
     "privacy_scribe": {
       "$ref": "https://raw.githubusercontent.com/CARDS-OF/cards-of/main/schemas/privacy-scribe.v0.schema.json"

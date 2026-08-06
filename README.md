@@ -39,6 +39,29 @@ models-of/<haecceity>/model.json
 
 One repo per real identity, same pattern as `cards-of`/`decks-of`/`maps-of`.
 
+## Groups: the release valve for overflow
+
+A flat model runs out of room the moment an identity belongs to more real
+topics than there are non-centroid pieces (14). `models-of/ottopoet-thesean`
+hit exactly this in practice: 16 real org memberships, only 14 slots. Two
+answers exist, and a model can mix them:
+
+- **`topic_type: "reserved"`** -- a piece deliberately left open for a
+  future individual topic, not filled with anything real yet. State why in
+  `notes`.
+- **`topic_type: "group"`** -- one piece stands in for a real cluster of
+  topics too numerous to each get their own piece. The cluster's actual
+  members are declared in the top-level `groups` object (name -> real
+  members), never left implicit. This is the honest way to make more real
+  topics fit, not a way to hide low-signal ones -- every real member must
+  still appear somewhere, in a group's member list if not its own piece.
+
+A future higher-order model (centroid = an identity, neighbors = *entire
+groups* rather than individual topics) is exactly what a `group`-typed
+assignment already describes at the model layer -- this schema doesn't need
+a separate top-level construct for it, just the discipline of naming real
+members instead of dropping them.
+
 ## Honesty requirements
 
 - `ordering_rule` must state plainly how pieces got paired to topics. Do not
