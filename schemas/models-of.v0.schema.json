@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MODELS-OF/models-of/main/schemas/models-of.v0.schema.json",
+  "title": "models-of.v0",
+  "description": "A model: an assignment of the 15-piece nonomino opinionated set (piece-identity only, not spatial arrangement -- that is maps-of's job) onto one identity's own topics, accounts, orgs, or other meaningful referents.",
+  "type": "object",
+  "required": ["schema", "haecceity", "epoch", "opinionated_set", "centroid_piece", "ordering_rule", "assignments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "models-of.v0" },
+    "haecceity": {
+      "type": "string",
+      "description": "The identity this model belongs to, e.g. 'ottopoet-thesean'."
+    },
+    "epoch": {
+      "type": "string",
+      "description": "The nonomino-cache epoch this opinionated set was drawn from, e.g. 'AWG26'."
+    },
+    "opinionated_set": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 15,
+      "maxItems": 15,
+      "description": "The 15 permutation indices from bestiary-of/TDOTDH that make up this epoch's canonical piece set."
+    },
+    "centroid_piece": {
+      "type": "integer",
+      "description": "Which member of opinionated_set is the fixed structural centroid (#03 in the current AWG26 epoch)."
+    },
+    "ordering_rule": {
+      "type": "string",
+      "description": "Plain statement of how non-centroid pieces were paired to topics -- disclosed honestly rather than implying a deeper meaning than exists (e.g. 'ascending piece id paired with alphabetically sorted topic name')."
+    },
+    "excluded_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "candidate": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      },
+      "description": "Real topics/orgs that were deliberately left out of this model and why -- avoids silently dropping something real."
+    },
+    "assignments": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["piece_id", "topic", "topic_type"],
+        "additionalProperties": false,
+        "properties": {
+          "piece_id": { "type": "integer" },
+          "topic": { "type": "string" },
+          "topic_type": {
+            "type": "string",
+            "enum": ["self", "github_org", "github_account", "other"]
+          },
+          "notes": { "type": "string" }
+        }
+      },
+      "description": "One entry per piece in opinionated_set, including the centroid piece."
+    },
+    "privacy_scribe": {
+      "$ref": "https://raw.githubusercontent.com/CARDS-OF/cards-of/main/schemas/privacy-scribe.v0.schema.json"
+    }
+  }
+}
