@@ -45,6 +45,11 @@
             "type": "string",
             "description": "What was specifically right or wrong, in enough detail that a future reader can decide whether this task_category is safe to route to this tier without re-deriving the judgment."
           },
+          "context_engineering_level": {
+            "type": "string",
+            "enum": ["none", "domain-primer", "full-swarm-context"],
+            "description": "MANDATORY confound to track, confirmed critical live (2026-08-09, Org Lead direct correction): grading a model against knowledge it was never given conflates 'lacks context' with 'lacks capability.' 'none' = bare task, no domain framing. 'domain-primer' = a short, explicit explanation of jargon/what matters (cheap, near-zero marginal cost). 'full-swarm-context' = comparable to what the evaluating identity itself has (CLAUDE.md, memory files, prior session history) -- rarely fair or realistic to require of a cheap tier. A 'fail'/'partial' at 'none' says almost nothing about the tier's real ceiling; always prefer comparing the SAME model at 'none' vs 'domain-primer' before concluding a task category needs a more expensive tier."
+          },
           "latency_s": { "type": "number" },
           "cost_tier": {
             "type": "string",
