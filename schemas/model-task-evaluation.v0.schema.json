@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MODELS-OF/models-of/main/schemas/model-task-evaluation.v0.schema.json",
+  "title": "model-task-evaluation.v0",
+  "description": "One identity's accumulating record of (harness, model, task) trials -- the actual comparative data behind a routing decision between full-reasoning (Anthropic Sonnet-tier), lighter-reasoning subagent (Anthropic Haiku-tier), and zero-quota local-model tiers. Modeled explicitly on a hiring manager's interview notes: real tasks, real candidates (harness+model pairs), honest pass/fail/partial judgment -- not a vendor benchmark and not a vibe. A third disambiguated schema alongside models-of.v0 and llm-runtime-model.v0.",
+  "type": "object",
+  "required": ["schema", "haecceity", "updated_at", "trials"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "model-task-evaluation.v0" },
+    "haecceity": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trial_id", "task_category", "harness", "model_tier", "outcome", "confirmed_at"],
+        "additionalProperties": false,
+        "properties": {
+          "trial_id": { "type": "string" },
+          "task_category": {
+            "type": "string",
+            "description": "A repeatable class of real work, not a one-off description -- e.g. 'issue-body-triage-summary', 'routine-pr-merge-note', 'status-check-grooming', 'simple-code-review-pass'. Chosen so trials accumulate comparable data across models/harnesses for the SAME task class."
+          },
+          "task_description": { "type": "string" },
+          "harness": {
+            "type": "string",
+            "description": "The agentic harness driving the model -- 'claude-code' (this identity's own serial stream), 'claude-code-subagent-haiku' (Task-tool dispatch), 'opencode', 'aider', 'pi', etc. A real, named, existing tool -- never an invented one."
+          },
+          "model_tier": {
+            "type": "string",
+            "enum": ["sonnet-serial", "haiku-subagent", "local-model"],
+            "description": "The actual routing tier this trial represents, independent of which specific model backs it -- this is the field the routing decision is made against."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "The specific model, e.g. 'claude-sonnet-5', 'claude-haiku-4-5', or a local model's file path/name."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": ["pass", "partial", "fail"],
+            "description": "Honest judgment against what the task actually required -- 'partial' for a plausible-looking but materially incomplete/imprecise result (e.g. missing a scope caveat, dropping acceptance criteria) is a real, expected outcome class, not something to round up to 'pass'."
+          },
+          "outcome_notes": {
+            "type": "string",
+            "description": "What was specifically right or wrong, in enough detail that a future reader can decide whether this task_category is safe to route to this tier without re-deriving the judgment."
+          },
+          "context_engineering_level": {
+            "type": "string",
+            "enum": ["none", "domain-primer", "full-swarm-context"],
+            "description": "MANDATORY confound to track, confirmed critical live (2026-08-09, Org Lead direct correction): grading a model against knowledge it was never given conflates 'lacks context' with 'lacks capability.' 'none' = bare task, no domain framing. 'domain-primer' = a short, explicit explanation of jargon/what matters (cheap, near-zero marginal cost). 'full-swarm-context' = comparable to what the evaluating identity itself has (CLAUDE.md, memory files, prior session history) -- rarely fair or realistic to require of a cheap tier. A 'fail'/'partial' at 'none' says almost nothing about the tier's real ceiling; always prefer comparing the SAME model at 'none' vs 'domain-primer' before concluding a task category needs a more expensive tier."
+          },
+          "latency_s": { "type": "number" },
+          "cost_tier": {
+            "type": "string",
+            "enum": ["anthropic-quota", "zero-quota-local"]
+          },
+          "confirmed_at": { "type": "string" }
+        }
+      }
+    },
+    "routing_conclusions": {
+      "type": "array",
+      "description": "Standing conclusions derived FROM the trials array, not asserted independently of it -- each conclusion should be traceable to specific trial_ids.",
+      "items": {
+        "type": "object",
+        "required": ["task_category", "recommended_tier", "based_on_trials"],
+        "properties": {
+          "task_category": { "type": "string" },
+          "recommended_tier": {
+            "type": "string",
+            "enum": ["sonnet-serial", "haiku-subagent", "local-model", "not-yet-enough-data"]
+          },
+          "based_on_trials": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
