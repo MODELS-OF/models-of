@@ -23,6 +23,13 @@ that two different schemas both write into. Schemas registered so far:
   file: `llm-model.json`. Exists so "which models have I downloaded, and
   are they verified working" is a durable lookup, not a filesystem sweep
   repeated every time it's asked.
+- `model-task-evaluation.v0` -- accumulating (harness, model, task) trial
+  data for routing decisions between full-reasoning, lighter-subagent, and
+  zero-quota-local compute tiers (`schemas/model-task-evaluation.v0.schema.
+  json`). Per-identity file: `model-task-evaluation.json`. Modeled on a
+  hiring manager's real interview notes, not a vendor benchmark: honest
+  pass/partial/fail judgment per trial, `routing_conclusions` traceable
+  back to specific `trial_id`s rather than asserted independently of them.
 
 **This repo holds no individual instance data of any kind.** Real
 per-identity models belong in their own `models-of/<haecceity>` repo (e.g.
