@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MODELS-OF/models-of/main/schemas/llm-runtime-model.v0.schema.json",
+  "title": "llm-runtime-model.v0",
+  "description": "One identity's catalog of local LLM runtime installs and downloaded model weight files. A genuinely different sense of 'model' than models-of.v0 (which maps the nonomino opinionated set onto topics) -- this schema exists so an identity can answer 'which models have I downloaded, where, and are they verified working' from a durable record instead of re-deriving it via a filesystem sweep every time it's asked. Disambiguated by its own top-level 'schema' constant and its own per-identity filename (llm-model.json), never mixed into model.json.",
+  "type": "object",
+  "required": ["schema", "haecceity", "updated_at", "runtime_installs", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "llm-runtime-model.v0" },
+    "haecceity": {
+      "type": "string",
+      "description": "The identity this catalog belongs to, e.g. 'ottopoet-thesean'."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runtime_installs": {
+      "type": "array",
+      "description": "Inference server/runner binaries installed on this identity's machine(s) -- llama.cpp variants, Ollama, vLLM, etc.",
+      "items": {
+        "type": "object",
+        "required": ["binary", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "binary": { "type": "string" },
+          "path": { "type": "string" },
+          "version": { "type": "string" },
+          "backend": {
+            "type": "string",
+            "description": "e.g. 'Vulkan', 'CUDA', 'CPU' -- the compute backend this build targets, since one identity may have several builds of the same runtime for different backends."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the binary came from (release URL, build instructions) -- disclose honestly if not recorded at install time rather than fabricating one after the fact."
+          },
+          "installed_at": { "type": "string" },
+          "machine": {
+            "type": "string",
+            "description": "Which physical/virtual machine this install lives on, for identities running LLM-ops across more than one host."
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "description": "Downloaded model weight files, one entry per file actually present on disk.",
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "format"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "size_bytes": { "type": "integer" },
+          "format": {
+            "type": "string",
+            "enum": ["gguf", "safetensors", "pytorch", "onnx", "other"]
+          },
+          "quant": { "type": "string" },
+          "source_url": {
+            "type": "string",
+            "description": "Where this was downloaded from. Record this at download time going forward -- a genuine, confirmed gap in this schema's first real entry (2026-08-09) was not knowing this after the fact."
+          },
+          "downloaded_at": { "type": "string" },
+          "machine": { "type": "string" },
+          "call_count": {
+            "type": "integer",
+            "description": "Times this model has actually been called/used by this identity. Per the Org Lead's rule (2026-08-09): a model reaching 2+ calls qualifies for a JAWS card -- this field is what that rule checks against, not a memory or a guess."
+          },
+          "jaws_card": {
+            "type": ["string", "null"],
+            "description": "The dealt JAWS card id once one exists (e.g. 'model-qwen3-coder-30b-a3b-jaws-6-spades'), else null. Never self-assigned -- JAWS cards are human-dealt from a real physical deck, same as every other card layer in this ecosystem; this field records a dealing, it doesn't request or invent one."
+          },
+          "verified_benchmarks": {
+            "type": "array",
+            "description": "Real, independently-confirmed performance numbers -- not vendor claims or estimates.",
+            "items": {
+              "type": "object",
+              "required": ["mode", "confirmed_at"],
+              "properties": {
+                "mode": { "type": "string" },
+                "launch_flag": { "type": "string" },
+                "load_time_s": { "type": "number" },
+                "tokens_per_sec_generation": { "type": "number" },
+                "tokens_per_sec_prompt": { "type": "number" },
+                "confirmed_at": { "type": "string" },
+                "notes": { "type": "string" }
+              }
+            }
+          },
+          "standing_launch_command": {
+            "type": "string",
+            "description": "The exact command that starts this model as a standing local resource, so relaunching it never requires re-deriving the flags."
+          }
+        }
+      }
+    }
+  }
+}

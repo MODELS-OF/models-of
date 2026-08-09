@@ -1,19 +1,41 @@
 # models-of / models-of
 
-`models-of` is abstract class design space: the shared schema for how any
-identity maps the 15-piece nonomino opinionated set (piece identity only --
-which pieces exist and their fixed centroid, not spatial arrangement, which
-is `maps-of`'s job) onto its own topics, GitHub accounts, orgs, or other
-meaningful referents. **This repo holds no individual instance data.** Real
+`models-of` is abstract class design space for **any** kind of model an
+identity keeps of itself or its own equipment -- mental models, data
+models, and (as of 2026-08-09) LLM/runtime models are all appropriate here.
+The org's semantic scope was always this broad; the first schema built here
+(`models-of.v0`, below) just happens to be one narrow instance of it -- the
+nonomino-piece-to-topic mapping -- not the whole of what "model" means in
+this namespace. Per the Org Lead directly: "The initial purpose was for
+mental models/data models. All are appropriate as long as the right
+disambiguation node is present."
+
+**Disambiguation is mandatory, not optional, the moment a second schema
+exists.** Each distinct kind of model gets its own `schemas/<kind>.v0.
+schema.json` file with its own `"schema": "<kind>.v0"` constant, and its own
+per-identity filename under `models-of/<haecceity>/` -- never a shared file
+that two different schemas both write into. Schemas registered so far:
+
+- `models-of.v0` -- nonomino-piece-to-topic mapping (below). Per-identity
+  file: `model.json`.
+- `llm-runtime-model.v0` -- local LLM runtime installs and downloaded model
+  weight files (`schemas/llm-runtime-model.v0.schema.json`). Per-identity
+  file: `llm-model.json`. Exists so "which models have I downloaded, and
+  are they verified working" is a durable lookup, not a filesystem sweep
+  repeated every time it's asked.
+
+**This repo holds no individual instance data of any kind.** Real
 per-identity models belong in their own `models-of/<haecceity>` repo (e.g.
 `models-of/ottopoet-thesean`) -- never here, matching the same discipline
 already established for `cards-of/cards-of` and `decks-of/decks-of`.
 
-This org (`MODELS-OF`) had zero repos when this was written (2026-08-06) --
-there is no existing Qadence-side prior art to sense and follow here, unlike
-`maps-of`/`cards-of`/`decks-of`. This repo and `models-of/ottopoet-thesean`
-establish the pattern for the first time, in the same spirit those other
-abstract-class repos were built in.
+This org (`MODELS-OF`) had zero repos when this was first written
+(2026-08-06) -- there was no existing Qadence-side prior art to sense and
+follow here, unlike `maps-of`/`cards-of`/`decks-of`. This repo and
+`models-of/ottopoet-thesean` established the pattern for the first time, in
+the same spirit those other abstract-class repos were built in.
+
+## `models-of.v0`: nonomino-piece-to-topic mapping
 
 ## What a model is
 
